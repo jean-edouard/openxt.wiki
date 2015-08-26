@@ -39,12 +39,12 @@ The should move the partition 1MB forward, keeping the LVM PV at the same place 
 - `lvcfgbackup -f /tmp/lv`
 - Edit /tmp/lv, and around line 25, change the first sector from 2048 to 1024. Also remember the UUID of the PV for pvcreate below.
 - `fdisk /dev/sda`  
-u     # Switch to the sector unit  
-p     # Note the first sector of the OpenXT partition  
-d 1  
-n 1  
-3072  # The previous first sector + 1024  
-[enter]
+`u`     # Switch to the sector unit  
+`p`     # Note the first sector of the OpenXT partition  
+`d 1`  
+`n 1`  
+`3072`  # The previous first sector + 1024  
+[enter] # The default last sector
 - Re-probe the disk to load the new layout
 - `pvcreate --restorefile /tmp/lv --uuid <uuid> /dev/sda`
 - `vgcfgrestore --file /tmp/lv xenclient`
@@ -54,9 +54,9 @@ n 1
 Luckily again, the installer leaves around 1GB at the end of the LVM PV. We can reduce that and use the space for the GPT and the GPT "BIOS boot partition".
 - `pvdisplay` remember the PV size minus 200MB
 - `pvresize --setphysicalvolumesize <new size>`
-- `parted /dev/sda` This can also probably be done with fdisk, by removing and re-creating a slightly smaller partition, but that seems dangerous.
-    resizepart 1
-    <new size + 50MB (for safety)>
+- `parted /dev/sda` This can also probably be done with fdisk, by removing and re-creating a slightly smaller partition, but that seems dangerous.  
+`resizepart 1`  
+<new size + 50MB (for safety)>
 
 
 # Grub
