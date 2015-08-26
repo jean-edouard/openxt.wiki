@@ -38,12 +38,13 @@ Luckily, even when the OpenXT partition starts at the very beginning of the disk
 The should move the partition 1MB forward, keeping the LVM PV at the same place on the disk, 1MB after the beginning of the partition:
 - `lvcfgbackup -f /tmp/lv`
 - Edit /tmp/lv, and around line 25, change the first sector from 2048 to 1024. Also remember the UUID of the PV for pvcreate below.
-- `fdisk /dev/sda`
-    u
-    d 1
-    n 1
-    3072
-    
+- `fdisk /dev/sda`  
+u     # Switch to the sector unit  
+p     # Note the first sector of the OpenXT partition  
+d 1  
+n 1  
+3072  # The previous first sector + 1024  
+[enter]
 - Re-probe the disk to load the new layout
 - `pvcreate --restorefile /tmp/lv --uuid <uuid> /dev/sda`
 - `vgcfgrestore --file /tmp/lv xenclient`
