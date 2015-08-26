@@ -54,7 +54,7 @@ The should move the partition 1MB forward, keeping the LVM PV at the same place 
 Luckily again, the installer leaves around 1GB at the end of the LVM PV. We can reduce that and use the space for the GPT and the GPT "BIOS boot partition".
 - `pvdisplay` remember the PV size minus 200MB
 - `pvresize --setphysicalvolumesize <new size>`
-- `parted /dev/sda` This can also probably be done with fdisk, by removing and re-creating a slightly smaller partition, but that seems dangerous.  
+- `parted /dev/sda` (This can also probably be done with fdisk, by removing and re-creating a slightly smaller partition, but that seems dangerous.)  
 `resizepart 1`  
 <new size + 50MB (for safety)>
 
