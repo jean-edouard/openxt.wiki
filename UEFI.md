@@ -1,7 +1,8 @@
 # UEFI
 
 To be compatible with UEFI firmwares, OpenXT needs a bunch of modifications.  
-Here are a few components that need to be updated, in boot order:
+The upgrade can be divided in two steps, first switching to the UEFI partition table, GPT (see next chapter), that is compatible with most legacy BIOSes. Once that's done, we can work on switching to UEFI.
+Here are a few components that will need to be updated, in boot order:
 
 ## tboot
 
@@ -60,3 +61,7 @@ Luckily again, the installer leaves around 1GB at the end of the LVM PV. We can 
 
 
 # Grub
+
+We currently install grub in a terrible way (see `/usr/share/xenclient/install-bootloader`).  
+Grub needs to be installed the normal way, using grub-install.  
+However, this command keeps failing, probably because GPT + LVM is a bit too much for grub-install (`--modules=lvm` helps a bit...)
