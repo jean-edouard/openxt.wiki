@@ -63,5 +63,5 @@ Luckily again, the installer leaves around 1GB at the end of the LVM PV. We can 
 # Grub
 
 We currently install grub in a terrible way (see `/usr/share/xenclient/install-bootloader`).  
-Grub needs to be installed the normal way, using grub-install.  
-However, this command keeps failing, probably because GPT + LVM is a bit too much for grub-install (`--modules=lvm` helps a bit...)
+We want to install grub the normal way, using grub-install.  
+Grub can be installed on a GPT. Grub can be installed on an LVM. But grub can't be installed on an GPT LVM. Therefore, we need to create a separate /boot partition, additionally to the BIOS system boot partition (EF02).
